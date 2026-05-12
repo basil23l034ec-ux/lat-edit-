@@ -1,0 +1,6 @@
+{
+  "board": "esp8266:esp8266:huzzah",
+  "configuration": "xtal=80,vt=flash,exception=disabled,ssl=all,levels=PW_LOW,wipe=none,baud=115200",
+  "port": "COM3",
+  "sketch": "esp8266_rfid.ino"
+}

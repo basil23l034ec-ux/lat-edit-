@@ -1,0 +1,9 @@
+Flask==3.0.0
+flask-cors==4.0.0
+python-dotenv==1.0.0
+google-generativeai
+groq
+openai
+opencv-contrib-python-headless
+ultralytics
+

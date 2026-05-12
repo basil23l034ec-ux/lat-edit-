@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | Smart Trolley</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4da3f6;
+            --primary-strong: #22d3ee;
+            --text: #0f172a;
+            --muted: #64748b;
+            --surface: rgba(255, 255, 255, 0.88);
+            --bg:
+                radial-gradient(circle at 20% 20%, rgba(125, 211, 252, 0.26), transparent 24%),
+                radial-gradient(circle at 78% 24%, rgba(186, 230, 253, 0.28), transparent 30%),
+                radial-gradient(circle at 24% 82%, rgba(186, 230, 253, 0.22), transparent 24%),
+                linear-gradient(180deg, #f8fbff 0%, #f2f7fb 100%);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow: hidden;
+        }
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 26px 28px 20px;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .brand {
+            color: var(--primary);
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+        }
+        .status-icons {
+            display: flex;
+            gap: 16px;
+            color: #94a3b8;
+            font-size: 1.15rem;
+        }
+        .hero {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        .hero-inner {
+            width: min(720px, 100%);
+        }
+        .icon-stage {
+            position: relative;
+            width: 100%;
+            height: 190px;
+            margin: 0 auto 2px;
+        }
+        .glow {
+            position: absolute;
+            inset: 50% auto auto 50%;
+            width: 240px;
+            height: 240px;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(96, 165, 250, 0.18), rgba(191, 219, 254, 0));
+            filter: blur(8px);
+        }
+        .trolley-track {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .trolley-shell {
+            width: 156px;
+            height: 156px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.9);
+            box-shadow: 0 18px 40px rgba(148, 163, 184, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: trolleyFloat 4.5s ease-in-out infinite;
+        }
+        .trolley-shell::before {
+            content: "";
+            position: absolute;
+            width: 190px;
+            height: 14px;
+            bottom: -22px;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.16);
+            filter: blur(10px);
+        }
+        .trolley-icon {
+            color: var(--primary);
+            font-size: 3.2rem;
+            position: relative;
+            animation: trolleyMove 4.5s ease-in-out infinite;
+        }
+        .ready-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 4px;
+            margin-bottom: 18px;
+            background: rgba(255,255,255,0.92);
+            border-radius: 999px;
+            padding: 8px 18px;
+            color: #059669;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            box-shadow: 0 10px 30px rgba(148, 163, 184, 0.16);
+            font-size: 0.82rem;
+        }
+        .ready-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 999px;
+            background: #34d399;
+            box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.12);
+        }
+        .title {
+            margin: 0;
+            font-size: clamp(2.45rem, 5vw, 3.8rem);
+            line-height: 0.94;
+            letter-spacing: -0.06em;
+            font-weight: 800;
+        }
+        .title .accent {
+            color: var(--primary);
+        }
+        .subtitle {
+            margin: 16px 0 22px;
+            font-size: 0.98rem;
+            color: var(--muted);
+        }
+        .cta-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .shop-btn {
+            min-width: 300px;
+            max-width: 100%;
+            border: none;
+            border-radius: 999px;
+            padding: 16px 28px;
+            color: white;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--primary), var(--primary-strong));
+            box-shadow: 0 22px 36px rgba(56, 189, 248, 0.22);
+            text-decoration: none;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+        }
+        @keyframes trolleyFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes trolleyMove {
+            0% { transform: translateX(-24px) rotate(-2deg); }
+            50% { transform: translateX(24px) rotate(2deg); }
+            100% { transform: translateX(-24px) rotate(-2deg); }
+        }
+        @media (max-width: 800px), (max-height: 520px) {
+            .page {
+                padding: 18px 16px 14px;
+            }
+            .brand {
+                font-size: 1.35rem;
+            }
+            .status-icons {
+                gap: 12px;
+                font-size: 1rem;
+            }
+            .icon-stage {
+                height: 150px;
+            }
+            .trolley-shell {
+                width: 132px;
+                height: 132px;
+            }
+            .trolley-icon {
+                font-size: 2.7rem;
+            }
+            .ready-pill {
+                margin-bottom: 14px;
+                font-size: 0.76rem;
+            }
+            .title {
+                font-size: clamp(2rem, 4.8vw, 3rem);
+            }
+            .subtitle {
+                margin: 12px 0 18px;
+                font-size: 0.9rem;
+            }
+            .shop-btn {
+                min-width: 260px;
+                padding: 14px 24px;
+                font-size: 0.98rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <header class="topbar">
+            <div class="brand">Smart Trolley</div>
+            <div class="status-icons">
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-three-quarters"></i>
+                <i class="fas fa-gear"></i>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-inner">
+                <div class="icon-stage">
+                    <div class="glow"></div>
+                    <div class="trolley-track">
+                        <div class="trolley-shell">
+                            <i class="fas fa-cart-shopping trolley-icon"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ready-pill">
+                    <span class="ready-dot"></span>
+                    <span id="ready-pill-text">Ready For Shopping</span>
+                </div>
+
+                <h1 class="title"><span id="title-main">Smart Shopping</span><span class="accent" id="title-accent"> Trolley</span></h1>
+                <p class="subtitle" id="subtitle-text">Fast. Easy. Smart Shopping Experience.</p>
+
+                <div class="cta-row">
+                    <a href="/shop" class="shop-btn" id="shop-now-btn"><span id="shop-now-label">Start Shopping</span></a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script src="/customer-frontend/static/js/voice.js"></script>
+    <script>
+        const welcomeText = {
+            en: {
+                ready: "Ready For Shopping",
+                titleMain: "Smart Shopping",
+                titleAccent: " Trolley",
+                subtitle: "Fast. Easy. Smart Shopping Experience.",
+                button: "Start Shopping",
+            },
+            hi: {
+                ready: "खरीदारी के लिए तैयार",
+                titleMain: "स्मार्ट शॉपिंग",
+                titleAccent: " ट्रॉली",
+                subtitle: "तेज़. आसान. स्मार्ट खरीदारी अनुभव.",
+                button: "खरीदारी शुरू करें",
+            },
+            ta: {
+                ready: "வாங்க தயாராக உள்ளது",
+                titleMain: "ஸ்மார்ட் ஷாப்பிங்",
+                titleAccent: " ட்ராலி",
+                subtitle: "வேகம். எளிமை. ஸ்மார்ட் வாங்கும் அனுபவம்.",
+                button: "வாங்கத் தொடங்குங்கள்",
+            },
+            te: {
+                ready: "షాపింగ్‌కు సిద్ధం",
+                titleMain: "స్మార్ట్ షాపింగ్",
+                titleAccent: " ట్రాలీ",
+                subtitle: "వేగం. సులువు. స్మార్ట్ షాపింగ్ అనుభవం.",
+                button: "షాపింగ్ ప్రారంభించండి",
+            },
+            kn: {
+                ready: "ಖರೀದಿಗೆ ಸಿದ್ಧ",
+                titleMain: "ಸ್ಮಾರ್ಟ್ ಶಾಪಿಂಗ್",
+                titleAccent: " ಟ್ರಾಲಿ",
+                subtitle: "ವೇಗ. ಸುಲಭ. ಸ್ಮಾರ್ಟ್ ಖರೀದಿ ಅನುಭವ.",
+                button: "ಖರೀದಿ ಪ್ರಾರಂಭಿಸಿ",
+            },
+            ml: {
+                ready: "ഷോപ്പിംഗിന് തയ്യാറാണ്",
+                titleMain: "സ്മാർട്ട് ഷോപ്പിംഗ്",
+                titleAccent: " ട്രോളി",
+                subtitle: "വേഗം. ലളിതം. സ്മാർട്ട് ഷോപ്പിംഗ് അനുഭവം.",
+                button: "ഷോപ്പിംഗ് ആരംഭിക്കുക",
+            }
+        };
+
+        function applyWelcomeLanguage(lang) {
+            const text = welcomeText[lang] || welcomeText.en;
+            localStorage.setItem('selectedLanguage', lang);
+            document.getElementById('ready-pill-text').textContent = text.ready;
+            document.getElementById('title-main').textContent = text.titleMain;
+            document.getElementById('title-accent').textContent = text.titleAccent;
+            document.getElementById('subtitle-text').textContent = text.subtitle;
+            document.getElementById('shop-now-label').textContent = text.button;
+            document.querySelectorAll('.lang-btn').forEach((btn) => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+        }
+
+        const activeLang = localStorage.getItem('selectedLanguage') || 'en';
+        applyWelcomeLanguage(activeLang);
+
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+            btn.addEventListener('click', () => applyWelcomeLanguage(btn.dataset.lang));
+        });
+
+        document.getElementById('shop-now-btn').addEventListener('click', (event) => {
+            event.preventDefault();
+            if (typeof speakUiMessage === 'function') {
+                speakUiMessage('welcomeStore');
+            }
+            setTimeout(() => {
+                window.location.href = '/shop';
+            }, 700);
+        });
+    </script>
+</body>
+</html>

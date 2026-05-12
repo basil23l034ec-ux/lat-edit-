@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Smart Trolley Initialization</title>
+    <!-- Use FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-dark: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80') center/cover no-repeat;
+            background-attachment: fixed;
+            color: var(--text-light);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Glassmorphism Icon Container */
+        .icon-container {
+            width: 140px;
+            height: 140px;
+            background: rgba(30, 58, 138, 0.3);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .icon-container i.main-icon {
+            font-size: 4.5rem;
+            color: var(--primary-light);
+            text-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+            /* Move slightly left and up to match design */
+            transform: translate(-5px, -10px); 
+        }
+
+        .shield-badge {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 36px;
+            height: 42px;
+            background: #0f172a;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--primary-light);
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            font-size: 1rem;
+        }
+
+        .title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .title .blue {
+            color: var(--primary-light);
+        }
+
+        .subtitle {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            margin-bottom: 50px;
+            text-transform: uppercase;
+        }
+
+        .subtitle span {
+            color: var(--primary-light);
+            margin: 0 6px;
+        }
+
+        /* Progress Bar */
+        .progress-wrapper {
+            width: 220px;
+            text-align: center;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--primary-light);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .loading-text {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            position: absolute;
+            bottom: 30px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .footer p {
+            font-size: 0.75rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            opacity: 0.7;
+        }
+
+        .footer-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="icon-container">
+        <i class="fas fa-shopping-cart main-icon"></i>
+        <div class="shield-badge">
+            <i class="fas fa-shield-alt"></i>
+        </div>
+    </div>
+
+    <div class="title">
+        Smart <span class="blue">Trolley</span>
+    </div>
+    
+    <div class="subtitle">
+        SCAN <span>&bull;</span> CONNECT <span>&bull;</span> FOLLOW
+    </div>
+
+    <div class="progress-wrapper">
+        <div class="progress-container">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+        <div class="loading-text" id="status-text">INITIALIZING SYSTEM...</div>
+    </div>
+
+    <div class="footer">
+        <p>Powered by Smart Systems v2.4</p>
+        <div class="footer-icons">
+            <i class="fab fa-bluetooth-b"></i>
+            <i class="fas fa-wifi"></i>
+            <i class="fas fa-map-marker-alt"></i>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const progressBar = document.getElementById('progress');
+            const statusText = document.getElementById('status-text');
+            
+            let width = 0;
+            const targetWidth = 100;
+            const duration = 2500; // 2.5 seconds
+            const intervalTime = 20; 
+            const increment = targetWidth / (duration / intervalTime);
+
+            const timer = setInterval(() => {
+                width += increment;
+                
+                // Randomize speed slightly for realism
+                const actualWidth = width + (Math.random() * 5);
+                
+                progressBar.style.width = Math.min(actualWidth, 100) + '%';
+
+                if (width > 30 && width < 70) {
+                    statusText.innerText = "CONNECTING TO TROLLEY...";
+                } else if (width >= 70 && width < 95) {
+                    statusText.innerText = "SYNCING MODULES...";
+                }
+
+                if (width >= targetWidth) {
+                    clearInterval(timer);
+                    progressBar.style.width = '100%';
+                    statusText.innerText = "READY";
+                    statusText.style.color = "var(--primary-light)";
+                    
+                    // Redirect to the actual web app dashboard
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 400);
+                }
+            }, intervalTime);
+        });
+    </script>
+</body>
+</html>

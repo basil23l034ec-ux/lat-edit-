@@ -1,0 +1,40 @@
+{
+  "configurations": [
+    {
+      "name": "ESP8266",
+      "includePath": [
+        "${workspaceFolder}",
+        "${workspaceFolder}/**",
+        "C:/Users/muhammed basil/AppData/Local/Arduino15/packages/esp8266/hardware/esp8266/*/cores/esp8266",
+        "C:/Users/muhammed basil/AppData/Local/Arduino15/packages/esp8266/hardware/esp8266/*/variants/*",
+        "C:/Users/muhammed basil/AppData/Local/Arduino15/packages/esp8266/tools/gcc/*/tools/xtensa-lx106-elf/include",
+        "C:/Users/muhammed basil/AppData/Local/Arduino15/packages/esp8266/tools/gcc/*/tools/xtensa-lx106-elf/xtensa-lx106-elf/include",
+        "C:/Users/muhammed basil/AppData/Local/Arduino15/packages/esp8266/libraries/*/src",
+        "C:/Users/muhammed basil/AppData/Local/Arduino15/packages/esp8266/libraries/**",
+        "C:/Users/muhammed basil/AppData/Local/Arduino15/libraries/*/src",
+        "C:/Users/muhammed basil/AppData/Local/Arduino15/libraries/**",
+        "C:/Users/muhammed basil/Documents/Arduino/libraries/*/src",
+        "C:/Users/muhammed basil/Documents/Arduino/libraries/**",
+        "C:/Program Files (x86)/Arduino/hardware/esp8266/esp8266/cores/esp8266",
+        "C:/Program Files (x86)/Arduino/hardware/esp8266/esp8266/libraries/**",
+        "C:/Program Files (x86)/Arduino/libraries/**",
+        "C:/Program Files/Arduino/hardware/esp8266/esp8266/cores/esp8266",
+        "C:/Program Files/Arduino/hardware/esp8266/esp8266/libraries/**",
+        "C:/Program Files/Arduino/libraries/**"
+      ],
+      "defines": [
+        "__ets__",
+        "ICACHE_FLASH_ATTR",
+        "DEBUG_ESP_PORT=Serial",
+        "NDEBUG",
+        "ESP8266"
+      ],
+      "compilerPath": "C:/Users/muhammed basil/AppData/Local/Arduino15/packages/esp8266/tools/gcc/*/bin/xtensa-lx106-elf-gcc.exe",
+      "cppStandard": "c++11",
+      "intelliSenseMode": "gcc-x86",
+      "forcedInclude": [],
+      "configurationProvider": "ms-vscode.cpptools"
+    }
+  ],
+  "version": 4
+}

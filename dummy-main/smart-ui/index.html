@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Smart Trolley</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="cart-icon"><i class="fas fa-shopping-cart"></i></div>
+        <div class="top-nav-center">Trolley #042 &bull; Active</div>
+        <div class="status-pill disconnected" id="conn-status-pill">DISCONNECTED</div>
+        <div class="nav-icon"><i class="fas fa-wifi"></i></div>
+    </nav>
+
+    <main class="container">
+        <section class="hero-panel">
+            <div>
+                <div class="section-subtitle">SMART TROLLEY REMOTE</div>
+                <h1 class="page-title page-title-compact">Quick Connect</h1>
+                <p class="page-description page-description-compact">Use this page to turn tracking on, keep the session ready, and turn tracking off when you are done.</p>
+            </div>
+            <div class="connection-summary">
+                <span class="summary-label">Session Total</span>
+                <div class="summary-amount"><span>₹</span><span id="total-price" class="total-price-span">0.00</span></div>
+            </div>
+        </section>
+
+        <div class="button-row button-row-stack">
+            <button class="btn-primary" id="btn-toggle-connect"><i class="fas fa-camera"></i> Tracking On</button>
+            <button class="btn-ghost btn-ghost-strong" id="btn-stop-camera"><i class="fas fa-stop-circle"></i> Track Off</button>
+        </div>
+
+        <div class="card ready-card">
+            <div class="ready-card-icon">
+                <i class="fas fa-circle-check"></i>
+            </div>
+            <div class="ready-card-copy">
+                <div class="ready-card-title">System Ready</div>
+                <p class="ready-card-text" id="ready-card-text">Turn on the Pi camera to prepare the trolley for follow mode.</p>
+            </div>
+        </div>
+
+        <div class="card system-controls-card">
+            <h3 class="system-controls-title">System Status</h3>
+            
+            <div class="control-row">
+                <div class="control-label">
+                    <div class="control-icon-wrapper icon-blue"><i class="fas fa-link"></i></div>
+                    Connection
+                </div>
+                <span class="status-chip" id="inline-connect-status">Waiting</span>
+            </div>
+
+            <div class="control-row">
+                <div class="control-label">
+                    <div class="control-icon-wrapper icon-gray"><i class="fas fa-camera"></i></div>
+                    Pi Camera
+                </div>
+                <span class="status-chip status-chip-neutral" id="camera-status-chip">Off</span>
+            </div>
+
+            <div class="control-row">
+                <div class="control-label">
+                    <div class="control-icon-wrapper icon-gray"><i class="fas fa-mobile-alt"></i></div>
+                    Remote Mode
+                </div>
+                <span class="status-chip status-chip-neutral">Phone Ready</span>
+            </div>
+
+            <div class="control-row control-row-actions">
+                <button class="btn-outline btn-inline-action" id="btn-follow-ready"><i class="fas fa-person-walking"></i> Follow Me</button>
+                <button class="btn-outline btn-inline-action btn-inline-danger" id="btn-stop-inline"><i class="fas fa-hand"></i> Stop</button>
+            </div>
+        </div>
+
+        <div class="cart-header">
+            <h3>Cart Items (<span id="cart-count">0</span>)</h3>
+            <a href="#">Clear All</a>
+        </div>
+
+        <div id="cart-items-container">
+            <!-- Items injected by JS -->
+        </div>
+
+        <button id="btn-index-pay" class="btn-success btn-with-margin-top" style="display:none; margin-bottom:10px;">
+            <i class="fas fa-fingerprint"></i> Pay Now (₹<span id="index-cart-total-pay">0.00</span>)
+        </button>
+
+        <div class="minicards-row">
+            <div class="minicard">
+                <div class="minicard-icon icon-color-primary"><i class="fas fa-piggy-bank"></i></div>
+                <div class="minicard-label">SAVED TODAY</div>
+                <div class="minicard-value" id="saved-today-val">₹0.00</div>
+            </div>
+            <div class="minicard">
+                <div class="minicard-icon icon-color-success"><i class="fas fa-stopwatch"></i></div>
+                <div class="minicard-label">SHOP TIME</div>
+                <div class="minicard-value" id="shop-time-val">0m 0s</div>
+            </div>
+        </div>
+    </main>
+
+    <div class="bottom-nav">
+        <a href="index.html" class="active"><div class="nav-item-icon"><i class="fas fa-shopping-basket"></i></div>CART</a>
+        <a href="wallet.html"><div class="nav-item-icon"><i class="fas fa-wallet"></i></div>WALLET</a>
+        <a href="analytics.html"><div class="nav-item-icon"><i class="fas fa-chart-bar"></i></div>ANALYTICS</a>
+        <a href="receipt.html"><div class="nav-item-icon"><i class="fas fa-receipt"></i></div>RECEIPTS</a>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:9999; flex-direction:column; justify-content:flex-end;">
+        <div style="background:#fff; padding:24px; border-radius: 24px 24px 0 0; transform: translateY(100%); transition: transform 0.3s ease-out;" id="payment-modal-content">
+            <h2 style="margin: 0 0 20px 0; font-weight:800; font-size:1.4rem;">Select Payment Mode</h2>
+            
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <button class="btn-outline" style="padding:16px; font-size:1.1rem; text-align:left; display:flex; align-items:center; gap:16px; border: 1px solid #e2e8f0; color:var(--text-primary); border-radius:16px;" id="pay-opt-upi">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg" style="height:24px;" alt="UPI">
+                    <span style="flex:1; font-weight:600;">UPI / QR Code</span>
+                    <i class="fas fa-chevron-right" style="color:#cbd5e1;"></i>
+                </button>
+                
+                <button class="btn-outline" style="padding:16px; font-size:1.1rem; text-align:left; display:flex; align-items:center; gap:16px; border: 1px solid #e2e8f0; color:var(--text-primary); border-radius:16px;" id="pay-opt-card">
+                    <i class="fas fa-credit-card" style="color:#64748b; font-size:1.5rem;"></i>
+                    <span style="flex:1; font-weight:600;">Credit / Debit Card</span>
+                    <i class="fas fa-chevron-right" style="color:#cbd5e1;"></i>
+                </button>
+                
+                <button class="btn-outline" style="padding:16px; font-size:1.1rem; text-align:left; display:flex; align-items:center; gap:16px; border: 1px solid var(--success-light); background:var(--success-light); color:var(--text-primary); border-radius:16px;" id="pay-opt-wallet">
+                    <i class="fas fa-wallet" style="color:var(--success); font-size:1.5rem;"></i>
+                    <div style="flex:1;">
+                        <span style="font-weight:700; display:block;">Smart Wallet</span>
+                        <span style="font-size:0.85rem; color:var(--text-secondary);">Balance: ₹<span id="modal-wallet-bal">0.00</span></span>
+                    </div>
+                    <i class="fas fa-chevron-right" style="color:#cbd5e1;"></i>
+                </button>
+            </div>
+            
+            <button class="btn-ghost" style="margin-top:20px; width:100%; border-radius:16px; font-weight:700; font-size:1.05rem;" id="btn-close-modal">Cancel Payment</button>
+        </div>
+    </div>
+
+    <!-- Robot Control Modal -->
+    <div id="robot-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:10000; flex-direction:column; justify-content:center; align-items:center;">
+        <div style="background:#1e293b; padding:20px; border-radius: 20px; width:90%; max-width:400px; color:white; display:flex; flex-direction:column; gap:16px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 style="margin:0; font-weight:800; font-size:1.4rem; color:#38bdf8;"><i class="fas fa-robot"></i> Robot Vision</h2>
+                <div class="robot-header-actions">
+                    <button id="btn-minimize-robot" class="robot-header-btn" aria-label="Minimize tracking preview"><i class="fas fa-window-minimize"></i></button>
+                    <button id="btn-close-robot" class="robot-header-btn" aria-label="Close tracking preview"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+            
+            <div style="width:100%; aspect-ratio:4/3; background:#0f172a; border-radius:12px; overflow:hidden; border:2px solid #334155; display:flex; justify-content:center; align-items:center;">
+                <!-- Feed from /robot/video API -->
+                <img id="robot-video-feed" src="" style="width:100%; height:100%; object-fit:cover; cursor:crosshair;" alt="Camera Feed">
+            </div>
+
+            <div class="robot-hint-box">
+                <div><strong>CSRT lock:</strong> choose CSRT, then tap the person to lock a tracker box.</div>
+                <div><strong>Color lock:</strong> choose Color, then tap the shirt/object color to follow.</div>
+                <div><strong>Center lock:</strong> locks the person closest to the blue center line.</div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <button id="btn-robot-follow" style="background:#2563eb; color:white; border:none; padding:12px; border-radius:12px; font-weight:bold; font-size:1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;">
+                    <i class="fas fa-camera"></i> CAMERA ON
+                </button>
+                <button id="btn-robot-stop" style="background:#ef4444; color:white; border:none; padding:12px; border-radius:12px; font-weight:bold; font-size:1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;">
+                    <i class="fas fa-stop-circle"></i> STOP
+                </button>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <button id="btn-person-detect" class="robot-secondary-btn">
+                    <i class="fas fa-user-check"></i> DETECT PERSON
+                </button>
+                <button id="btn-clear-lock" class="robot-secondary-btn robot-secondary-btn-warn">
+                    <i class="fas fa-unlock"></i> CLEAR LOCK
+                </button>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+                <button id="btn-csrt-mode" class="robot-secondary-btn robot-lock-mode active-lock-mode">
+                    <i class="fas fa-crosshairs"></i> CSRT
+                </button>
+                <button id="btn-color-mode" class="robot-secondary-btn robot-lock-mode">
+                    <i class="fas fa-eye-dropper"></i> COLOR
+                </button>
+                <button id="btn-center-lock" class="robot-secondary-btn">
+                    <i class="fas fa-bullseye"></i> CENTER
+                </button>
+            </div>
+
+            <div class="robot-badge-row">
+                <span class="robot-badge" id="badge-camera-state">Camera: Off</span>
+                <span class="robot-badge" id="badge-lock-state">Lock: None</span>
+                <span class="robot-badge" id="badge-follow-state">Follow: Off</span>
+            </div>
+
+            <!-- Manual Overrides -->
+            <div style="display:flex; justify-content:center; gap:10px; margin-top:10px;">
+                <button class="robot-override" data-cmd="left" style="background:#475569; color:white; border:none; padding:10px 20px; border-radius:8px;"><i class="fas fa-arrow-left"></i></button>
+                <button class="robot-override" data-cmd="forward" style="background:#475569; color:white; border:none; padding:10px 20px; border-radius:8px;"><i class="fas fa-arrow-up"></i></button>
+                <button class="robot-override" data-cmd="right" style="background:#475569; color:white; border:none; padding:10px 20px; border-radius:8px;"><i class="fas fa-arrow-right"></i></button>
+            </div>
+            <p id="robot-status-text" style="text-align:center; margin:0; font-size:0.9rem; color:#94a3b8;">Status: Camera ready</p>
+        </div>
+    </div>
+
+    <div class="floating-camera-dock hidden-dock" id="floating-camera-dock">
+        <button class="dock-expand" id="btn-expand-dock" aria-label="Expand camera preview">
+            <i class="fas fa-expand"></i>
+        </button>
+        <div class="dock-preview">
+            <img id="dock-video-feed" src="" alt="Mini camera preview">
+            <div class="dock-overlay">
+                <div class="dock-chip" id="dock-chip">Live tracking</div>
+                <div class="dock-title" id="dock-title">Ready to follow</div>
+                <div class="dock-subtitle" id="dock-subtitle">Tap expand to view the live tracking target</div>
+            </div>
+        </div>
+        <div class="dock-actions">
+            <button class="dock-btn dock-btn-primary" id="btn-dock-follow"><i class="fas fa-person-walking"></i> Follow Me</button>
+            <button class="dock-btn dock-btn-danger" id="btn-dock-stop"><i class="fas fa-stop-circle"></i> Stop</button>
+        </div>
+    </div>
+
+    <script src="js/web_app_mcp.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

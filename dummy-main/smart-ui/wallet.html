@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet | Smart Trolley</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="cart-icon"><i class="fas fa-shopping-cart"></i></div>
+        <div class="top-nav-center">Trolley #042 &bull; Active</div>
+        <div class="nav-icon nav-icon-primary"><i class="fas fa-wifi"></i></div>
+    </nav>
+        <section class="welcome-banner" style="background: var(--bg-gradient); padding: 2rem; border-radius: 12px; margin-bottom: 1.5rem; text-align:center; color: var(--text-primary);">
+            <h2 style="margin:0; font-size:1.8rem; font-weight:600;">Welcome to Your Smart Wallet</h2>
+            <p style="margin:0.5rem 0 0; font-size:1rem; color: var(--text-secondary);">Manage your funds securely and instantly.</p>
+        </section>
+    <main class="container">
+        <div class="section-subtitle">PERSONAL ASSISTANT</div>
+        <h1 class="page-title">Wallet & Funds</h1>
+
+        <div class="wallet-card">
+            <div class="wallet-card-label">Current Balance</div>
+            <div class="wallet-balance"><span>₹</span><span id="wallet-balance-val" class="total-price-span">0.00</span></div>
+            <div class="wallet-card-divider"></div>
+            <div class="blue-card-footer">
+                <i class="fas fa-shield-alt wallet-card-icon-shield"></i> SECURE ENCRYPTION
+                <span class="wallet-card-verified">VERIFIED ACCOUNT</span>
+            </div>
+        </div>
+
+        <div class="card card-minimal">
+            <div class="section-subtitle">QUICK ADD FUNDS</div>
+            <div class="fund-input-row">
+                <div class="input-wrapper fund-input-wrapper">
+                    <span>₹</span>
+                    <input type="number" id="add-amount" class="input-field" placeholder="0.00" min="1" aria-label="Amount to add">
+                </div>
+                <button id="btn-add-money" class="btn-primary btn-primary-sm" title="Add funds to wallet" aria-label="Add funds to wallet"><i class="fas fa-plus" aria-hidden="true"></i></button>
+            </div>
+        </div>
+
+        <button id="btn-pay" class="btn-success btn-with-margin-top"><i class="fas fa-fingerprint"></i> Pay Now (₹<span id="cart-total-pay">0.00</span>)</button>
+
+        <div class="activity-header">
+            <h3>Recent Activity</h3>
+            <a href="#" class="see-all">See All</a>
+        </div>
+
+        <div id="wallet-activities">
+            <!-- Dynamically injected real data -->
+        </div>
+        
+    </main>
+
+    <div class="bottom-nav">
+        <a href="index.html"><div class="nav-item-icon"><i class="fas fa-shopping-basket"></i></div>CART</a>
+        <a href="wallet.html" class="active"><div class="nav-item-icon"><i class="fas fa-wallet"></i></div>WALLET</a>
+        <a href="analytics.html"><div class="nav-item-icon"><i class="fas fa-chart-bar"></i></div>ANALYTICS</a>
+        <a href="receipt.html"><div class="nav-item-icon"><i class="fas fa-receipt"></i></div>RECEIPTS</a>
+    </div>
+
+    <script src="js/web_app_mcp.js"></script>
+    <script src="js/wallet.js"></script>
+</body>
+</html>

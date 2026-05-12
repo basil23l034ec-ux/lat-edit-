@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipts | Smart Trolley</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="cart-icon"><i class="fas fa-shopping-cart"></i></div>
+        <div class="top-nav-center">Trolley #042 &bull; Active</div>
+        <div class="nav-icon"><i class="fas fa-ellipsis-v"></i></div>
+    </nav>
+
+    <main class="container">
+        <div class="section-subtitle">ARCHIVE</div>
+        <h1 class="page-title">Receipt History</h1>
+        <p class="page-description">Your intelligent shopping journey, itemized and stored.</p>
+
+        <div class="button-row">
+            <button class="btn-primary btn-ghost"><i class="far fa-calendar"></i> Last 30 Days</button>
+            <button class="btn-primary btn-ghost"><i class="fas fa-filter"></i> All Categories</button>
+        </div>
+
+        <div id="receipt-list">
+            <!-- Interjected via JS -->
+            <div class="receipt-loading">Loading receipts...</div>
+        </div>
+
+        <div class="analytics-card-blue card-with-top-margin">
+            <div class="card-small-title">TOTAL SPENDING</div>
+            <div class="card-large-value" id="receipts-total-val">₹0.00</div>
+            <div class="card-small-text"><i class="fas fa-arrow-down"></i> 12% less than Sept</div>
+        </div>
+
+    </main>
+
+    <div class="bottom-nav">
+        <a href="index.html"><div class="nav-item-icon"><i class="fas fa-shopping-basket"></i></div>CART</a>
+        <a href="wallet.html"><div class="nav-item-icon"><i class="fas fa-wallet"></i></div>WALLET</a>
+        <a href="analytics.html"><div class="nav-item-icon"><i class="fas fa-chart-bar"></i></div>ANALYTICS</a>
+        <a href="receipt.html" class="active"><div class="nav-item-icon"><i class="fas fa-receipt"></i></div>RECEIPTS</a>
+    </div>
+
+    <script src="js/web_app_mcp.js"></script>
+    <script src="js/receipt.js"></script>
+</body>
+</html>
